@@ -1,4 +1,5 @@
 import React from "react";
+import nebulaBg from '../images/webb-tarantula-neb.png';
 import { makeStyles, useTheme } from "@mui/styles";
 import moment from "moment";
 import {
@@ -163,16 +164,47 @@ export default function PictureInfo(props) {
                 Your browser does not support the video tag.
               </video>
             ) : props.image && props.image.includes('nasa.gov') ? (
-              <Button
-                className={classes.button}
-                varient='contained'
-                href={props.articleUrl || props.image}
-                target='_blank'
-                rel='noopener noreferrer'
-                style={{ color: "black", margin: '20px 0' }}
+              <div
+                className={classes.video}
+                style={{
+                  position: 'relative',
+                  width: '800px',
+                  height: '600px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  overflow: 'hidden',
+                  boxSizeing: 'border-box',
+                }}
               >
-                Watch Video on NASA
-              </Button>
+                <img
+                  src={
+                    props.thumbnail ||
+                    nebulaBg
+                  }
+                  alt={props.title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    filter: 'brightness(0.65)',
+                  }}
+                />
+                <Button
+                  className={classes.button}
+                  varient='contained'
+                  href={props.articleUrl || props.image}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  style={{
+                    position: 'absolute',
+                    color: 'black',
+                    zIndex: 2,
+                  }}
+                >
+                  ▶ Watch Video on NASA
+                </Button>
+              </div>
             ) : (
               <iframe
                 className={classes.video}
@@ -187,7 +219,7 @@ export default function PictureInfo(props) {
             <img className={classes.image} alt='nasa' src={props.image} />
           )}
         </Grid>
-        <Likes date = {props.date} />
+        <Likes date={props.date} />
         <Grid item className={classes.titleGridItem} align='center'>
           <Button
             className={classes.button}

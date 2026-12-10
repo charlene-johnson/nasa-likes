@@ -41,9 +41,18 @@ export default function PictureOfDay(props) {
       });
   }, [formatDate]);
 
+  let mediaType = picture.media_type;
   let videoSrc = picture.hdurl || picture.url;
 
-  if (picture.media_type === 'video' && picture.explanation) {
+  const isPlaceHolder =
+    !videoSrc ||
+    /nasa[-_]?logo|news-thumbnail|meatball|default|placeholder|image-article/i.test(
+    videoSrc,
+  );
+
+
+
+  if ((mediaType === "video" || isPlaceHolder) && picture.explanation) {
     const ytMatch = picture.explanation.match(
       /https?:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]+)/,
     );
@@ -59,13 +68,21 @@ export default function PictureOfDay(props) {
 
     if (ytMatch && ytMatch[1]) {
       videoSrc = 'https://youtube.com/embed/' + ytMatch[1];
+      mediaType = "video";
     } else if (vimeoMatch && vimeoMatch[1]) {
       videoSrc = "https://vimeo.com" + vimeoMatch[1];
+      mediaType = 'video';
     } else if (dmMatch && dmMatch[1]) {
       videoSrc = "https://dailymotion.com" + dmMatch[1];
+      mediaType = 'video';
     } else if (mp4Match && mp4Match[0]) {
       videoSrc = mp4Match[0];
+      mediaType = 'video';
     }
+  }
+
+  if (mediaType === "image" && videoSrc) {
+    videoSrc = videoSrc.split("/jcr:content")[0].split("?")[0];
   }
 
   return (
@@ -76,7 +93,8 @@ export default function PictureOfDay(props) {
           title={picture.title}
           image={videoSrc}
           articleUrl={picture.url}
-          media={picture.media_type}
+          thumbnail={picture.thumbnail_url}
+          media={mediaType}
           explanation={
             picture.explanation
               ? picture.explanation.replace(/<[^>]*>?/gm, '')
