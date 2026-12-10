@@ -132,41 +132,66 @@ export default function PictureInfo(props) {
     <React.Fragment>
       <Grid
         container
-        direction={matchesSM ? "column" : "row"}
-        justifyContent="center"
-        alignItems="center"
+        direction={matchesSM ? 'column' : 'row'}
+        justifyContent='center'
+        alignItems='center'
       >
         <Grid item className={classes.titleGridItem}>
-          <Typography variant="h2">Date: {newDate}</Typography>
+          <Typography variant='h2'>Date: {newDate}</Typography>
         </Grid>
         <Grid item className={classes.titleGridItem}>
-          <Typography variant="h2">Title of Photo: {props.title}</Typography>
+          <Typography variant='h2'>Title of Photo: {props.title}</Typography>
         </Grid>
       </Grid>
       <Grid
         container
-        direction="column"
-        justifyContent="center"
-        alignItems="center"
+        direction='column'
+        justifyContent='center'
+        alignItems='center'
       >
         <Grid item className={classes.titleGridItem}>
-          {props.media === "video" ? (
-            <iframe
-              className={classes.video}
-              title="video"
-              src={props.image}
-              width="800px"
-              height="600px"
-            ></iframe>
+          {props.media === 'video' ? (
+            props.image && props.image.match(/\.(mp4|webm|mov)(\?.*)?$/i) ? (
+              <video
+                className={classes.video}
+                src={props.image}
+                controls
+                playsInline
+                width='800px'
+                height='600px'
+              >
+                Your browser does not support the video tag.
+              </video>
+            ) : props.image && props.image.includes('nasa.gov') ? (
+              <Button
+                className={classes.button}
+                varient='contained'
+                href={props.articleUrl || props.image}
+                target='_blank'
+                rel='noopener noreferrer'
+                style={{ color: "black", margin: '20px 0' }}
+              >
+                Watch Video on NASA
+              </Button>
+            ) : (
+              <iframe
+                className={classes.video}
+                title='video'
+                src={props.image}
+                width='800px'
+                height='600px'
+                allowFullScreen
+              ></iframe>
+            )
           ) : (
-            <img className={classes.image} alt="nasa" src={props.image} />
+            <img className={classes.image} alt='nasa' src={props.image} />
           )}
         </Grid>
-        <Likes/>
-        <Grid item className={classes.titleGridItem} align="center">
+        <Likes />
+        <Grid item className={classes.titleGridItem} align='center'>
           <Button
             className={classes.button}
-            variant="contained"
+            variant='contained'
             onClick={handleOpen}
           >
             Click here for an explanation!
@@ -175,28 +200,28 @@ export default function PictureInfo(props) {
         <Modal
           open={open}
           onClose={handleClose}
-          aria-labelledby="modal-modal-title"
-          aria-describedby="modal-modal-description"
+          aria-labelledby='modal-modal-title'
+          aria-describedby='modal-modal-description'
         >
           <Box className={classes.modal} sx={style}>
             <Typography
               className={classes.explanationTitle}
-              id="modal-modal-title"
+              id='modal-modal-title'
             >
               Information about: {props.title}
             </Typography>
             <Typography
               className={classes.explanation}
-              id="modal-modal-description"
-              variant="subtitle2"
-              style={{ textAlign: "left" }}
+              id='modal-modal-description'
+              variant='subtitle2'
+              style={{ textAlign: 'left' }}
             >
               {props.explanation}
             </Typography>
           </Box>
         </Modal>
         <footer>
-          <Typography variant="subtitle2" className={classes.copyright}>
+          <Typography variant='subtitle2' className={classes.copyright}>
             &copy;2026 Charlene Johnson
           </Typography>
         </footer>
