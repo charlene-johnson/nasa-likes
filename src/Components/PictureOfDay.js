@@ -24,14 +24,12 @@ export default function PictureOfDay(props) {
   const { date } = props;
   const [isLoading, setIsLoading] = useState(false);
   let selectDate = dayjs(date, "ddd MMM DD YYYY HH:mm:ss Z-HHmm");
-  let formatDate = selectDate.format("YYYY-MM-DD");
+  let formatDate = selectDate.format("YYMMDD");
 
   useEffect(() => {
     setIsLoading(true);
     axios
-      .get(
-        `https://api.nasa.gov/planetary/apod?api_key=QQpTYaQHDUvPAyVorMgxfKhQEoSQikBYt5WuFCf6&date=${formatDate}`
-      )
+      .get(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${formatDate}`)
       .then((response) => {
         setPicture(response.data);
       })
@@ -49,13 +47,17 @@ export default function PictureOfDay(props) {
         <PictureInfo
           date={picture.date}
           title={picture.title}
-          image={picture.url}
+          image={picture.hdurl || picture.url}
           media={picture.media_type}
-          explanation={picture.explanation}
+          explanation={
+            picture.explanation
+              ? picture.explanation.replace(/<[^>]*>?/gm, '')
+              : ''
+          }
         />
       ) : (
         <div className={classes.keySpinner}>
-          <Loader type="Puff" color="#800080" height="60" width="60" />
+          <Loader type='Puff' color='#800080' height='60' width='60' />
           <p>Loading!</p>
         </div>
       )}

@@ -197,7 +197,7 @@ export default function PictureInfo(props) {
         </Modal>
         <footer>
           <Typography variant="subtitle2" className={classes.copyright}>
-            &copy;2023 Charlene Johnson
+            &copy;2026 Charlene Johnson
           </Typography>
         </footer>
       </Grid>
