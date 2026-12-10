@@ -24,21 +24,29 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const Likes = () => {
+const Likes = ({date}) => {
   const classes = useStyles();
-  const [liked, setLiked] = useState(false);
+
+  const [likedDates, setLikedDates] = useState(() => {
+    const saved = window.localStorage.getItem("likedDates");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const liked = likedDates.includes(date);
+
   const handleChangeHeart = () => {
-    setLiked((previousHeart) => {
-      return !previousHeart;
+    setLikedDates((prevDates) => {
+      if (prevDates.includes(date)) {
+        return prevDates.filter((d) => d !== date);
+      } else {
+        return [...prevDates, date];
+      }
     });
   };
-  useEffect(() => {
-    setLiked(JSON.parse(window.localStorage.getItem("liked")));
-  }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("liked", liked,);
-  }, [liked]);
+    window.localStorage.setItem("likedDates", JSON.stringify(likedDates));
+  }, [likedDates]);
 
   return (
     <Button

@@ -187,7 +187,7 @@ export default function PictureInfo(props) {
             <img className={classes.image} alt='nasa' src={props.image} />
           )}
         </Grid>
-        <Likes />
+        <Likes date = {props.date} />
         <Grid item className={classes.titleGridItem} align='center'>
           <Button
             className={classes.button}
